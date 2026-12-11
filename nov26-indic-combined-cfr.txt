@@ -1,0 +1,374 @@
+$ nov26-indic-combined-cfr.txt
+$ DiaSim cascade: Proto-Indo-European > Proto-Indo-Iranian > Old Indic > Old Middle Indo-Aryan > Prakrit >
+$   Apabhraṃśa
+$ COMBINATION of
+$   Kobayashi, Masato. 2017. "26. The phonology of Indic." HCHIEL vol. 1, pp. 325-344 (rules Kb...), and
+$   Oberlies, Thomas. 2017. "31. The evolution of Indic." HCHIEL vol. 1, pp. 447-470 (rules O...).
+$ Built by build_indic_combo.py from nov26-indic-kobayashi-cfr.txt and nov26-indic-oberlies-cfr.txt; the
+$ headers, executive decisions and ORDER notes of both files apply. Their comment-only lists are not repeated.
+$ Test lexica: indic-kobayashi-lexicon.txt (PIE input, ~Old Indic gold: 27/28); indic-combined-oldindic-mia-lexicon.txt
+$ and indic-combined-oldindic-prakrit-lexicon.txt (Oberlies's lexica with header "=Old Indic , ...": DiaSim starts the
+$ inputs at the ~Old Indic stage; 16/17 and 24/29, as in the Oberlies cascade).
+$
+$ COMBINATION DECISIONS
+$ C1. The chapters are consecutive: Kobayashi ends with Vedic, Oberlies starts from Sanskrit. Kobayashi's Old
+$     Indic output is used as Oberlies's input. Both use the same transcription (Oberlies file, CONVENTIONS).
+$     Oberlies notes that "MIA cannot be derived directly from Classical Sanskrit which for its part is not
+$     directly descended from Vedic Sanskrit" (p.448); the join is therefore an idealization.
+$ C2. Kobayashi's R̥gvedic l > r (his E4) is kept. Oberlies (p.453) attributes the predominance of r to the
+$     western origin of the R̥gveda and says l later "intrudes"; MIA l-words from other dialects (kallāṇa-)
+$     are thus not derivable from PIE *l along this line.
+$ C3. Accent: Oberlies's rules ignore the Vedic accent; it is removed at the join (C-destress). Kobayashi
+$     5 describes a pitch accent; MIA stress is not treated by Oberlies.
+$ C4. No rule conflicts: Kobayashi's monophthongization ai, au > e, o (Kb1.3) and Oberlies's ai, au > e, o
+$     (O2.1.2b) apply to different inputs (Kb1.3: *ai̯ < *ei̯, *oi̯; O2.1.2b: Sanskrit ai < *āi̯); both kept.
+
+$ ===================================================================================================
+$ PIE > PROTO-INDO-IRANIAN (origin statements; Kobayashi refers to Lubotsky ch. 110)
+$ ===================================================================================================
+
+$ Kb1.2a Brugmann's Law: *o > *ā in a non-final open syllable  $$PG: 327
+$ "/ā/ comes from ... PIE *o in non-final open syllables such as Skt. cá-kāra < PIE *kwé-kwor-e (Brugmann's
+$ Law)". Written here as o > ō (> ā by Kb1.2c).
+$ ORDER: before Kb3.2a, while a laryngeal after a consonant still closes the syllable (cf. jána- < *g̑ónh1o-,
+$ 3.2: the laryngeal still made the syllable heavy).
+[+syl,-cons,+back,-hi,-lo,-long] > [+long] / __ [-syl] [+syl]
+
+$ Kb3.2a *h2 aspirates a preceding voiceless stop  $$PG: 332
+$ "*h2 has left its trace by aspirating a preceding voiceless stop ... pr̥thú- < PIE *pl̥th2ú-"; 3.3b "/kh/, /th/
+$ and /ph/ originate from combinations of PIE *k/*kw ..., *t and *p plus *h2". Prevocalic only: *ph2tér- >
+$ pitár- (1.2) has no aspirate.
+{p χ;t χ;k χ;kʷ χ} > {pʰ;tʰ;kʰ;kʰ} / __ [+syl]
+
+$ Kb3.2b Merger of the laryngeals into *H  $$PG: 332
+$ "The three laryngeals ... have merged to *H, except that *h2 has left its trace" (E2).
+{h;χ;xʷ} > {ʔ;ʔ;ʔ}
+
+$ Kb3.3a-i "Thorn" cluster *tk̑ > kṣ (TENTATIVE)  $$PG: 332
+$ "The cluster kṣ can come from ... the 'thorn' cluster *tk̑ etc. as in ŕ̥kṣa- 'bear' < PIE *h2r̥t́k̑o-".
+$ Encoded as *tk̑ > *kš (> kṣ by Kb3.4f). ORDER: before Kb3.4-0 (affrication of k̑).
+{t c} > {k ʃ}
+
+$ Kb2.2a (E4) R̥gvedic merger of *l with *r  $$PG: 327, 330
+$ "/r̥/ is the usual outcome from PIE *r̥ and *l̥"; *l "merged with *r only in Vedic dialects, especially in the
+$ dialect of the R̥gveda".
+{l;l̩;ˈl̩} > {r;r̩;ˈr̩}
+
+$ Kb1.2b *r̥ + H before a vowel > ir, after a labial ur  $$PG: 327
+$ "*r̥ > ir/_HV as in tirás 'through' from PIE *tr̥h2ós"; "PIE *r̥ > ur/_HV after a [+labial] consonant of PIE
+$ such as guru 'heavy' < PIE *gwr̥h2ú-". PIE labiovelars count as labial (guru), so ORDER: before Kb3.3c
+$ (velar merger).
+{r̩ ʔ;ˈr̩ ʔ} > {u r;ˈu r} / [+lab,-syl] __ [+syl]
+{r̩ ʔ;ˈr̩ ʔ} > {i r;ˈi r} / __ [+syl]
+
+$ Kb1.2c *r̥ + H before a consonant > īr, in a labial context ūr  $$PG: 327
+$ "/ī/ comes ... from PIE *r̥H, *l̥H/_C > īr, as in kīrtí-"; "/ū/ comes ... from PIE *r̥H, *l̥H > ūr/_C,
+$ typically in a labial context as in pūrṇá- < PIE *pl̥h1-nó-".
+{r̩ ʔ;ˈr̩ ʔ} > {uː r;ˈuː r} / [+lab,-syl] __ [-syl]
+{r̩ ʔ;ˈr̩ ʔ} > {iː r;ˈiː r} / __ [-syl]
+
+$ Kb1.2d PIIr *r̥ > ur before final s  $$PG: 327
+$ "PIIr. *r̥ > ur /_s# as in pitúr abl.-gen.sg. ... from PIIr. *pitŕ̥-s".
+{r̩;ˈr̩} > {u r;ˈu r} / __ s #
+
+$ Kb1.2e *r̥ + i̯ > ri  $$PG: 327
+$ "ri instead of r̥ resulted from medial sequences of PIIr. *r̥ and *i̯, e.g. mriya- < PIIr. *mr̥-i̯a-".
+{r̩;ˈr̩} > {r i;r ˈi} / __ j [+syl]
+
+$ Kb3.4-0 PIIr affricates from the primary palatals (E3)  $$PG: 333
+$ "Proto-Indo-Iranian had affricates *ć, *ȷ́, and *ȷ́h" (from PIE *k̑ *g̑ *g̑h, 3.3).
+{c;ɟ;ɟʰ} > {t͡s;d͡z;d͡zʰ}
+
+$ Kb3.3b Secondary palatalization of velars and labiovelars before a front vocoid  $$PG: 332, 333
+$ "/c/ comes from Proto-Indo-Iranian secondary palatal *č, which in turn goes back to PIE *k and *kw before a
+$ front vocoid, namely *e, *ē, *i or the glide *i̯"; likewise /j/ < *ǰ < *g, *gw; *ǰh (3.3d, 3.4e).
+{k;kʷ;ɡ;ɡʷ;ɡʰ;ɡʷʰ} > {c;c;ɟ;ɟ;ɟʰ;ɟʰ} / __ {[+syl,-cons,-back,-lo];j}
+
+$ Kb3.3c Merger of velars and labiovelars  $$PG: 332, 333
+$ "/k/ has its origin in PIE *k or *kw in a non-palatalizing context"; /g/, /gh/ likewise.
+{kʷ;ɡʷ;ɡʷʰ} > {k;ɡ;ɡʰ}
+
+$ Kb1.2f PIE *e, *o > *a; *ē, *ō > *ā  $$PG: 327
+$ "/a/ goes back to PIIr. *a < PIE *e and *a as well as PIE *o when not lengthened by Brugmann's Law";
+$ "/ā/ comes from PIIr. *ā < PIE *ē, *ō".
+[+syl,-cons,-hi,-lo] > [+lo,-back,+front,-round,-lab]
+
+$ Kb2.2b Syllabic nasals before a sonorant consonant > aN  $$PG: 330
+$ "/n/ comes ... from *n̥ followed by a sonorant consonant, e.g. ta-tanvás- < *-tn̥-u̯-, and from *m̥ followed by a
+$ labial sonorant consonant as well, e.g. ja-gan-vás- < *-gm̥-u̯-"; "/m/ comes ... from *m̥ followed by a
+$ non-labial sonorant consonant, e.g. gam-yā́t < PIE *gwm̥-i̯ḗt". The a of tatanvás, jaganvás, gamyā́t is
+$ supplied with the nasal (TENTATIVE reading). ORDER: before Kb1.2g.
+{m̩;ˈm̩} > {a m;ˈa m} / __ [+son,-syl,-lab]
+{m̩;ˈm̩} > {a n;ˈa n} / __ [+son,-syl,+lab]
+{n̩;ˈn̩} > {a n;ˈa n} / __ [+son,-syl]
+
+$ Kb1.2g Syllabic nasals > a  $$PG: 327
+$ "from the PIE syllabic sonorants *m̥ and *n̥ when they occur between consonants other than laryngeals or
+$ between consonants and word boundaries, as in Skt. dáśa < PIE *dék̑m̥, apád- < PIE *n̥-pód-, *tatá- <
+$ PIE *tn̥-tó-". ʔ (laryngeal) and the glides are [-cons], so [+cons] excludes them. (*N̥H is not treated by
+$ Kobayashi; not encoded.)
+{m̩;n̩;ˈm̩;ˈn̩} > {a;a;ˈa;ˈa} / {[+cons];#} __ {[+cons];#}
+
+$ Kb3.4g-0 *s > *z before a voiced obstruent  $$PG: 334
+$ "*z, which comes from *s in a voicing context" (medhā́ < PIE *mn̥z-dheh1).
+s > z / __ [-son,+cons,+voi]
+
+$ Kb3.4-1 RUKI  $$PG: 333, 334
+$ "Change of PIE *s to *š after a high vowel, *r/*r̥ or a dorsal stop ('RUKI' rule ...) continues to be
+$ active in Proto-Indo-Iranian and Old Indic"; 3.4f "after a front vowel, *r/*r̥ or a palatal/dorsal stop".
+$ z behaves alike (*ž, 3.3c). Rerun after Kb3.4a (i from H also triggers it).
+{s;z} > {ʃ;ʒ} / {[+hi,-cons];r;r̩;ˈr̩;k;ɡ;ɡʰ;kʰ;c;ɟ;ɟʰ;t͡s;d͡z;d͡zʰ} __
+
+$ Kb3.4-2 Bartholomae's Law  $$PG: 333, 334
+$ "In the sequence of a voiced aspirate and a dental obstruent, the aspiration and voicing of the root-final
+$ stop are spread to the dental obstruent to its right, e.g. vr̥ddhá- *vr̥dh-tá-".
+{bʰ t;dʰ t;ɡʰ t;d͡zʰ t} > {b dʰ;d dʰ;ɡ dʰ;d͡z dʰ}
+
+$ Kb3.3b-ii *sć > ch [cch]  $$PG: 332
+$ "/ch/ comes from PIIr. *sć < PIE *sk̑ ... gácchasi < PIE *gwm̥-sk̑é-si. Because of its origin as a cluster,
+$ this sound is a geminate [cch]".
+{s t͡s} > {c cʰ}
+
+=Proto-Indo-Iranian
+
+$ ===================================================================================================
+$ CHANGES AFTER PROTO-INDO-IRANIAN (Kobayashi 3.4 a-i)
+$ ===================================================================================================
+
+$ Kb3.4a Loss of the laryngeal *H  $$PG: 332, 334
+$ "*H lost its segmental status in Indic. It lengthened a preceding syllable nucleus, but left no trace if it
+$ was between a consonant and a vowel. Between consonants or in pausa after a consonant, it developed to /i/";
+$ 1.2 "/ā/ ... also comes from contraction of two /ă/'s, e.g. pā́nti < *paHánti".
+$ ORDER: H > i first (a following consonant may be another H: *C-H-C).
+ʔ > i / [-syl] __ {[-syl];#}
+[+syl,-cons,-long] ʔ > [+long] ∅ / __ {[-syl];#}
+[+syl,+lo,-long] ʔ [+syl,+lo,-long] > [+long] ∅ ∅
+ʔ > ∅
+
+$ Kb3.4-1b RUKI, second application (i < H)  $$PG: 334
+$ "*i originating from a Proto-Indo-European laryngeal between consonants also triggers it" (śíṣat <
+$ *k̑Hs-).
+{s;z} > {ʃ;ʒ} / {[+hi,-cons];r;r̩;ˈr̩;k;ɡ;ɡʰ;kʰ} __
+
+$ Kb3.4b Deaffrication of the primary palatals  $$PG: 334
+$ "PIIr. *ć, *ȷ́, and *ȷ́h were deaffricated and first became fricatives ś, *ź and *źh".
+{t͡s;d͡z;d͡zʰ} > {ɕ;ʑ;ʑʰ}
+
+$ Kb3.4c Loss of *s, *z between stops  $$PG: 334
+$ "*s or *z between stops, including the Proto-Indo-European 'intrusive' *s inserted between two
+$ heteromorphemic dental stops, was lost, e.g. vit-tá- < PIE *vid-s-tó-".
+{s;z} > {∅;∅} / [-son,-cont] __ [-son,-cont]
+
+$ Kb3.3c-ii Grassmann's Law  $$PG: 333
+$ "Voiced unaspirated stops also result from deaspiration of PIE *gh, *gwh, *dh, and *bh when another
+$ aspirate occurs at the onset of the following syllable", e.g. da-dhr-é < *dhe-dhr-.
+$ ORDER: before Kb3.4e (the *ǰh, *ȷ́h that become h still trigger it).
+[-son,-cont,+voi,+sg] > [-sg] / __ ([-syl])* [+syl] ([-syl])* [-son,-cont,+sg]
+
+$ Kb4.4a Regressive voicing (and deaspiration) in obstruent clusters  $$PG: 337
+$ "Voicing and aspiration, or the laryngeal features, of an obstruent cluster, spread regressively from the
+$ rightmost segment, e.g. á-vr̥k-ta"; exception: Bartholomae's Law (already applied). Morpheme-internal
+$ application only (E5).
+[-son,-cont] > [qvoi] / __ [-son,-cont,qvoi]
+[-son,-cont,+sg] > [-sg] / __ [-son,-cont,-sg]
+
+$ Kb3.4e *ȷ́h, *ǰh > h  $$PG: 334
+$ "PIIr. *ȷ́h and *ǰh, and sporadically other voiced aspirates as well, were debuccalized and became /h/,
+$ e.g. hán-ti < PIIr. *ǰhán-ti < PIE *gwhénti".
+{ʑʰ;ɟʰ} > {ɦ;ɦ}
+
+$ Kb3.4f *š > ṣ; *ć, *ȷ́ before a voiceless dental stop > ṣ  $$PG: 334
+$ "PIIr. *š ... or the outcome of *ć and *ȷ́ before voiceless dental stops, became retroflex /ṣ/, e.g. júṣṭa-".
+ʃ > ʂ
+{ɕ;ʑ} > {ʂ;ʂ} / __ {t;tʰ}
+
+$ Kb3.4g Elimination of the voiced sibilants  $$PG: 333, 334
+$ "*z ... was lost as in medhā́"; "*ź/ž and *źh/žh became /ṣ/ before a voiceless stop as in iṣ-ṭá-, zero
+$ before a voiced stop as in mīḍhá- < *miždhá-"; 3.3c "/ḍ/ comes from PIIr. *žd < PIE *sd after *i, *u and
+$ *r/*r̥"; 3.3d "/ḍh/ comes from PIIr. *ždh" (mīḍhá-, á-rīḍha- < *áriźh-t-a-).
+$ NOTE (INFERRED): the lengthening of the preceding vowel (mīḍhá-, á-rīḍha-) is not stated, only shown by his
+$ examples; the retroflexion of the stop is stated (3.3c-d).
+$ NOTE (INFERRED): Vedic j < primary *ȷ́ (3.3c "/j/ has two origins, Proto-Indo-Iranian primary palatal *ȷ́")
+$ implies *ź > j where it is not before an obstruent.
+[+syl,-long] > [+long] / __ {ʒ;ʑ} {d;dʰ}
+{ʒ d;ʒ dʰ;ʑ d;ʑ dʰ} > {ɖ;ɖʰ;ɖ;ɖʰ}
+{ʑ;ʒ} > {ʂ;ʂ} / __ [-son,-voi]
+{ʑ;ʒ;z} > {∅;∅;∅} / __ [-son,+voi]
+z > ∅
+ʑ > ɟ
+
+$ Kb3.3a-ii ṭ, ṭh after ṣ  $$PG: 332
+$ "/ṭ/ ... is mostly a conditioned allophone of /t/ when immediately preceded by /ṣ/"; /ṭh/ likewise; 4.4e.
+{t;tʰ} > {ʈ;ʈʰ} / ʂ __
+
+$ Kb3.4h Retroflexion of n (nati)  $$PG: 330, 334
+$ "/n/ changes to /ṇ/ when immediately followed by a retroflex stop. Non-final /n/ also becomes /ṇ/ when it is
+$ not immediately followed by a dental stop and is preceded by /r/, /r̥/, /r̥̄/ or /ṣ/, even if vowels and
+$ consonants other than coronal non-continuants ... intervene". Interveners: [-cor] (vowels, glides, labials,
+$ dorsals, h); following: a vowel or a non-coronal.
+n > ɳ / __ {ʈ;ʈʰ;ɖ;ɖʰ}
+n > ɳ / {r;r̩;ˈr̩;ʂ} ([-cor])* __ {[+syl];[-cor]}
+
+$ Kb1.3 Monophthongization of the short diphthongs; shortening of the long ones  $$PG: 328
+$ "/e/ [eː] and /o/ [oː] from PIE *ei̯/*oi̯ and *eu̯/*ou̯ had become long monophthongs by the time of the native
+$ grammarians"; "/ai/ and /au/ originate from PIE *ēi̯/*ōi̯ and *ēu̯/*ōu̯ ... reconstructed as PIIr. *āi̯ and
+$ *āu̯ with long *ā, they are pronounced in Sanskrit with short /a/". Diphthong = vowel + glide before a
+$ consonant or pause (before a vowel the glide stays: -ay-, -av-, 4.2e).
+$ ORDER: monophthongization before the shortening of *āi̯, *āu̯.
+[+syl,+lo,-long] j > [-lo,+long] ∅ / __ {[-syl];#}
+[+syl,+lo,-long] w > [-lo,+back,-front,+round,+lab,+long] ∅ / __ {[-syl];#}
+[+syl,+lo,+long] > [-long] / __ {j;w} {[-syl];#}
+
+~Old Indic
+
+$ C-destress Removal of the Vedic accent at the join (C3)
+[+syl,+stres] > [-stres,-prim]
+
+$ ===================================================================================================
+$ SANSKRIT > OLD MIDDLE INDO-ARYAN (Pāli, Aśokan Prakrit)
+$ ===================================================================================================
+
+$ O2.1.2a Elimination of r̥ > a, i or u "according to the context"  $$PG: 450
+$ "In MIA 1. ṛ, ṝ and ḷ were eliminated yielding a, i or u according to the context" (ghaya- < ghṛta-,
+$ hiyaya- < hṛdaya-, pucchā- < pṛcchā-; P. bhata- < bhṛta-). The conditioning is not stated. Encoded
+$ (TENTATIVE) as a, the outcome in most of his examples (ghaya-, bhata-, bhattuṃ, daḍha-). A labial
+$ conditioning of u was tried and rejected by DiaSim testing: P. bhata- (after bh) contradicts it.
+r̩ > a
+
+$ O2.1.2b Monophthongization of ai, au > e, o  $$PG: 450
+$ "the diphthongs ai and au were monophthongized resulting in e and o: vejja- < vaidya-, jovvaṇa- < yauvana-".
+$ ORDER: before the cluster assimilations (the glide of ai is not a consonant).
+[+syl,+lo,-long] j > [-lo,+long] ∅ / __ {[-syl];#}
+[+syl,+lo,-long] w > [-lo,+back,-front,+round,+lab,+long] ∅ / __ {[-syl];#}
+
+$ O2.1.2c Contraction of -aya- > -e-, -ava- > -o-  $$PG: 451
+$ "The contraction of -aya- to -e- and -ava- to -o- widely found in MIA ...: P. neti 'leads' (nayati)";
+$ "And -ayi- and -ayŭ- fared in the same way" (not encoded).
+[+syl,+lo,-long] j [+syl,+lo,-long] > [-lo,+long] ∅ ∅
+[+syl,+lo,-long] w [+syl,+lo,-long] > [-lo,+back,-front,+round,+lab,+long] ∅ ∅
+
+$ O2.2.1d Three-consonant clusters: "Clusters of three consonants are assimilated according to the same
+$ principles, except that the last consonant is not taken into account unless it is a sibilant or a -y-
+$ following a dental"  $$PG: 455
+$ Read as: the third consonant is ignored, i.e. lost; it is kept if it is a sibilant or y (j, [-cons]).
+$ ORDER: before O2.2.1a-c (found by DiaSim testing: applied after them, tīkṣṇa- gave *tikka- for tikkha-).
+[+cons,-strid] > ∅ / [-syl] [-syl] __
+
+$ O2.2.1a Dental + y > palatal geminate; ny > ññ  $$PG: 454
+$ "dentals are adapted to a following y": sacca- (satya-), ajja (adya); MIA ñ "from jñ or ny" (2.2.1).
+{t j;tʰ j;d j;dʰ j;n j} > {c c;c cʰ;ɟ ɟ;ɟ ɟʰ;ɲ ɲ}
+
+$ O2.2.1b Stop + sibilant > aspirated geminate stop (INFERRED, TENTATIVE)  $$PG: 450
+$ Oberlies's example tikkha- 'sharp' (tīkṣṇa-) shows kṣ > kkh. His statement "if the first consonant is a
+$ sibilant, the whole group is aspirated" covers only sibilant + stop; the reverse order is inferred from
+$ tikkha-.
+{k ʂ;k s;k ɕ} > {k kʰ;k kʰ;k kʰ}
+
+$ O2.2.1c1 Sibilant + stop > aspirated geminate  $$PG: 454
+$ "if the first consonant is a sibilant, the whole group is aspirated: hattha- 'hand' (hasta-)"; puppha-
+$ (puṣpa-).
+{s p;s b;s t;s d;s ʈ;s ɖ;s c;s ɟ;s k;s ɡ;s pʰ;s bʰ;s tʰ;s dʰ;s ʈʰ;s ɖʰ;s cʰ;s ɟʰ;s kʰ;s ɡʰ;ʂ p;ʂ b;ʂ t;ʂ d;ʂ ʈ;ʂ ɖ;ʂ c;ʂ ɟ;ʂ k;ʂ ɡ;ʂ pʰ;ʂ bʰ;ʂ tʰ;ʂ dʰ;ʂ ʈʰ;ʂ ɖʰ;ʂ cʰ;ʂ ɟʰ;ʂ kʰ;ʂ ɡʰ;ɕ p;ɕ b;ɕ t;ɕ d;ɕ ʈ;ɕ ɖ;ɕ c;ɕ ɟ;ɕ k;ɕ ɡ;ɕ pʰ;ɕ bʰ;ɕ tʰ;ɕ dʰ;ɕ ʈʰ;ɕ ɖʰ;ɕ cʰ;ɕ ɟʰ;ɕ kʰ;ɕ ɡʰ} > {p pʰ;b bʰ;t tʰ;d dʰ;ʈ ʈʰ;ɖ ɖʰ;c cʰ;ɟ ɟʰ;k kʰ;ɡ ɡʰ;p pʰ;b bʰ;t tʰ;d dʰ;ʈ ʈʰ;ɖ ɖʰ;c cʰ;ɟ ɟʰ;k kʰ;ɡ ɡʰ;p pʰ;b bʰ;t tʰ;d dʰ;ʈ ʈʰ;ɖ ɖʰ;c cʰ;ɟ ɟʰ;k kʰ;ɡ ɡʰ;p pʰ;b bʰ;t tʰ;d dʰ;ʈ ʈʰ;ɖ ɖʰ;c cʰ;ɟ ɟʰ;k kʰ;ɡ ɡʰ;p pʰ;b bʰ;t tʰ;d dʰ;ʈ ʈʰ;ɖ ɖʰ;c cʰ;ɟ ɟʰ;k kʰ;ɡ ɡʰ;p pʰ;b bʰ;t tʰ;d dʰ;ʈ ʈʰ;ɖ ɖʰ;c cʰ;ɟ ɟʰ;k kʰ;ɡ ɡʰ}
+
+$ O2.2.1c2 Approximant + approximant: "within the approximants (including v in this group) the power of
+$ resistance diminishes in the order l, v, y, r"  $$PG: 454, 455
+$ kallāṇa- (kalyāṇa-), *savva- (sarva-).
+{r l;r j;r w;l r;l j;l w;j r;j l;j w;w r;w l;w j} > {l l;j j;w w;l l;l l;l l;j j;l l;w w;w w;l l;w w}
+
+$ O2.2.1c3 Approximant before an occlusive, nasal or sibilant assimilates to it  $$PG: 454
+$ "the occlusive is dominant in all positions"; "Among the non-occlusives sibilants and nasals dominate over
+$ approximants": sappa- (sarpa-), kamma- (karman-).
+{r p;r b;r t;r d;r ʈ;r ɖ;r c;r ɟ;r k;r ɡ;r pʰ;r bʰ;r tʰ;r dʰ;r ʈʰ;r ɖʰ;r cʰ;r ɟʰ;r kʰ;r ɡʰ;r m;r n;r ɳ;r ɲ;r s;r ʂ;r ɕ;l p;l b;l t;l d;l ʈ;l ɖ;l c;l ɟ;l k;l ɡ;l pʰ;l bʰ;l tʰ;l dʰ;l ʈʰ;l ɖʰ;l cʰ;l ɟʰ;l kʰ;l ɡʰ;l m;l n;l ɳ;l ɲ;l s;l ʂ;l ɕ;j p;j b;j t;j d;j ʈ;j ɖ;j c;j ɟ;j k;j ɡ;j pʰ;j bʰ;j tʰ;j dʰ;j ʈʰ;j ɖʰ;j cʰ;j ɟʰ;j kʰ;j ɡʰ;j m;j n;j ɳ;j ɲ;j s;j ʂ;j ɕ;w p;w b;w t;w d;w ʈ;w ɖ;w c;w ɟ;w k;w ɡ;w pʰ;w bʰ;w tʰ;w dʰ;w ʈʰ;w ɖʰ;w cʰ;w ɟʰ;w kʰ;w ɡʰ;w m;w n;w ɳ;w ɲ;w s;w ʂ;w ɕ} > {p p;b b;t t;d d;ʈ ʈ;ɖ ɖ;c c;ɟ ɟ;k k;ɡ ɡ;p pʰ;b bʰ;t tʰ;d dʰ;ʈ ʈʰ;ɖ ɖʰ;c cʰ;ɟ ɟʰ;k kʰ;ɡ ɡʰ;m m;n n;ɳ ɳ;ɲ ɲ;s s;ʂ ʂ;ɕ ɕ;p p;b b;t t;d d;ʈ ʈ;ɖ ɖ;c c;ɟ ɟ;k k;ɡ ɡ;p pʰ;b bʰ;t tʰ;d dʰ;ʈ ʈʰ;ɖ ɖʰ;c cʰ;ɟ ɟʰ;k kʰ;ɡ ɡʰ;m m;n n;ɳ ɳ;ɲ ɲ;s s;ʂ ʂ;ɕ ɕ;p p;b b;t t;d d;ʈ ʈ;ɖ ɖ;c c;ɟ ɟ;k k;ɡ ɡ;p pʰ;b bʰ;t tʰ;d dʰ;ʈ ʈʰ;ɖ ɖʰ;c cʰ;ɟ ɟʰ;k kʰ;ɡ ɡʰ;m m;n n;ɳ ɳ;ɲ ɲ;s s;ʂ ʂ;ɕ ɕ;p p;b b;t t;d d;ʈ ʈ;ɖ ɖ;c c;ɟ ɟ;k k;ɡ ɡ;p pʰ;b bʰ;t tʰ;d dʰ;ʈ ʈʰ;ɖ ɖʰ;c cʰ;ɟ ɟʰ;k kʰ;ɡ ɡʰ;m m;n n;ɳ ɳ;ɲ ɲ;s s;ʂ ʂ;ɕ ɕ}
+
+$ O2.2.1c4 Approximant after an occlusive, nasal or sibilant assimilates to it  $$PG: 454
+$ pakka- (pakva-), vuccati (ucyate), assa- (aśva-).
+{p r;p l;p j;p w;b r;b l;b j;b w;t r;t l;t j;t w;d r;d l;d j;d w;ʈ r;ʈ l;ʈ j;ʈ w;ɖ r;ɖ l;ɖ j;ɖ w;c r;c l;c j;c w;ɟ r;ɟ l;ɟ j;ɟ w;k r;k l;k j;k w;ɡ r;ɡ l;ɡ j;ɡ w;pʰ r;pʰ l;pʰ j;pʰ w;bʰ r;bʰ l;bʰ j;bʰ w;tʰ r;tʰ l;tʰ j;tʰ w;dʰ r;dʰ l;dʰ j;dʰ w;ʈʰ r;ʈʰ l;ʈʰ j;ʈʰ w;ɖʰ r;ɖʰ l;ɖʰ j;ɖʰ w;cʰ r;cʰ l;cʰ j;cʰ w;ɟʰ r;ɟʰ l;ɟʰ j;ɟʰ w;kʰ r;kʰ l;kʰ j;kʰ w;ɡʰ r;ɡʰ l;ɡʰ j;ɡʰ w;m r;m l;m j;m w;n r;n l;n j;n w;ɳ r;ɳ l;ɳ j;ɳ w;ɲ r;ɲ l;ɲ j;ɲ w;s r;s l;s j;s w;ʂ r;ʂ l;ʂ j;ʂ w;ɕ r;ɕ l;ɕ j;ɕ w} > {p p;p p;p p;p p;b b;b b;b b;b b;t t;t t;t t;t t;d d;d d;d d;d d;ʈ ʈ;ʈ ʈ;ʈ ʈ;ʈ ʈ;ɖ ɖ;ɖ ɖ;ɖ ɖ;ɖ ɖ;c c;c c;c c;c c;ɟ ɟ;ɟ ɟ;ɟ ɟ;ɟ ɟ;k k;k k;k k;k k;ɡ ɡ;ɡ ɡ;ɡ ɡ;ɡ ɡ;p pʰ;p pʰ;p pʰ;p pʰ;b bʰ;b bʰ;b bʰ;b bʰ;t tʰ;t tʰ;t tʰ;t tʰ;d dʰ;d dʰ;d dʰ;d dʰ;ʈ ʈʰ;ʈ ʈʰ;ʈ ʈʰ;ʈ ʈʰ;ɖ ɖʰ;ɖ ɖʰ;ɖ ɖʰ;ɖ ɖʰ;c cʰ;c cʰ;c cʰ;c cʰ;ɟ ɟʰ;ɟ ɟʰ;ɟ ɟʰ;ɟ ɟʰ;k kʰ;k kʰ;k kʰ;k kʰ;ɡ ɡʰ;ɡ ɡʰ;ɡ ɡʰ;ɡ ɡʰ;m m;m m;m m;m m;n n;n n;n n;n n;ɳ ɳ;ɳ ɳ;ɳ ɳ;ɳ ɳ;ɲ ɲ;ɲ ɲ;ɲ ɲ;ɲ ɲ;s s;s s;s s;s s;ʂ ʂ;ʂ ʂ;ʂ ʂ;ʂ ʂ;ɕ ɕ;ɕ ɕ;ɕ ɕ;ɕ ɕ}
+
+$ O2.2.1c5 Two occlusives: "the first is assimilated to the second"  $$PG: 454
+$ mutta- (mukta-).
+{p b;p t;p d;p ʈ;p ɖ;p c;p ɟ;p k;p ɡ;p bʰ;p tʰ;p dʰ;p ʈʰ;p ɖʰ;p cʰ;p ɟʰ;p kʰ;p ɡʰ;b p;b t;b d;b ʈ;b ɖ;b c;b ɟ;b k;b ɡ;b pʰ;b tʰ;b dʰ;b ʈʰ;b ɖʰ;b cʰ;b ɟʰ;b kʰ;b ɡʰ;t p;t b;t d;t ʈ;t ɖ;t c;t ɟ;t k;t ɡ;t pʰ;t bʰ;t dʰ;t ʈʰ;t ɖʰ;t cʰ;t ɟʰ;t kʰ;t ɡʰ;d p;d b;d t;d ʈ;d ɖ;d c;d ɟ;d k;d ɡ;d pʰ;d bʰ;d tʰ;d ʈʰ;d ɖʰ;d cʰ;d ɟʰ;d kʰ;d ɡʰ;ʈ p;ʈ b;ʈ t;ʈ d;ʈ ɖ;ʈ c;ʈ ɟ;ʈ k;ʈ ɡ;ʈ pʰ;ʈ bʰ;ʈ tʰ;ʈ dʰ;ʈ ɖʰ;ʈ cʰ;ʈ ɟʰ;ʈ kʰ;ʈ ɡʰ;ɖ p;ɖ b;ɖ t;ɖ d;ɖ ʈ;ɖ c;ɖ ɟ;ɖ k;ɖ ɡ;ɖ pʰ;ɖ bʰ;ɖ tʰ;ɖ dʰ;ɖ ʈʰ;ɖ cʰ;ɖ ɟʰ;ɖ kʰ;ɖ ɡʰ;c p;c b;c t;c d;c ʈ;c ɖ;c ɟ;c k;c ɡ;c pʰ;c bʰ;c tʰ;c dʰ;c ʈʰ;c ɖʰ;c ɟʰ;c kʰ;c ɡʰ;ɟ p;ɟ b;ɟ t;ɟ d;ɟ ʈ;ɟ ɖ;ɟ c;ɟ k;ɟ ɡ;ɟ pʰ;ɟ bʰ;ɟ tʰ;ɟ dʰ;ɟ ʈʰ;ɟ ɖʰ;ɟ cʰ;ɟ kʰ;ɟ ɡʰ;k p;k b;k t;k d;k ʈ;k ɖ;k c;k ɟ;k ɡ;k pʰ;k bʰ;k tʰ;k dʰ;k ʈʰ;k ɖʰ;k cʰ;k ɟʰ;k ɡʰ;ɡ p;ɡ b;ɡ t;ɡ d;ɡ ʈ;ɡ ɖ;ɡ c;ɡ ɟ;ɡ k;ɡ pʰ;ɡ bʰ;ɡ tʰ;ɡ dʰ;ɡ ʈʰ;ɡ ɖʰ;ɡ cʰ;ɡ ɟʰ;ɡ kʰ;pʰ b;pʰ t;pʰ d;pʰ ʈ;pʰ ɖ;pʰ c;pʰ ɟ;pʰ k;pʰ ɡ;pʰ bʰ;pʰ tʰ;pʰ dʰ;pʰ ʈʰ;pʰ ɖʰ;pʰ cʰ;pʰ ɟʰ;pʰ kʰ;pʰ ɡʰ;bʰ p;bʰ t;bʰ d;bʰ ʈ;bʰ ɖ;bʰ c;bʰ ɟ;bʰ k;bʰ ɡ;bʰ pʰ;bʰ tʰ;bʰ dʰ;bʰ ʈʰ;bʰ ɖʰ;bʰ cʰ;bʰ ɟʰ;bʰ kʰ;bʰ ɡʰ;tʰ p;tʰ b;tʰ d;tʰ ʈ;tʰ ɖ;tʰ c;tʰ ɟ;tʰ k;tʰ ɡ;tʰ pʰ;tʰ bʰ;tʰ dʰ;tʰ ʈʰ;tʰ ɖʰ;tʰ cʰ;tʰ ɟʰ;tʰ kʰ;tʰ ɡʰ;dʰ p;dʰ b;dʰ t;dʰ ʈ;dʰ ɖ;dʰ c;dʰ ɟ;dʰ k;dʰ ɡ;dʰ pʰ;dʰ bʰ;dʰ tʰ;dʰ ʈʰ;dʰ ɖʰ;dʰ cʰ;dʰ ɟʰ;dʰ kʰ;dʰ ɡʰ;ʈʰ p;ʈʰ b;ʈʰ t;ʈʰ d;ʈʰ ɖ;ʈʰ c;ʈʰ ɟ;ʈʰ k;ʈʰ ɡ;ʈʰ pʰ;ʈʰ bʰ;ʈʰ tʰ;ʈʰ dʰ;ʈʰ ɖʰ;ʈʰ cʰ;ʈʰ ɟʰ;ʈʰ kʰ;ʈʰ ɡʰ;ɖʰ p;ɖʰ b;ɖʰ t;ɖʰ d;ɖʰ ʈ;ɖʰ c;ɖʰ ɟ;ɖʰ k;ɖʰ ɡ;ɖʰ pʰ;ɖʰ bʰ;ɖʰ tʰ;ɖʰ dʰ;ɖʰ ʈʰ;ɖʰ cʰ;ɖʰ ɟʰ;ɖʰ kʰ;ɖʰ ɡʰ;cʰ p;cʰ b;cʰ t;cʰ d;cʰ ʈ;cʰ ɖ;cʰ ɟ;cʰ k;cʰ ɡ;cʰ pʰ;cʰ bʰ;cʰ tʰ;cʰ dʰ;cʰ ʈʰ;cʰ ɖʰ;cʰ ɟʰ;cʰ kʰ;cʰ ɡʰ;ɟʰ p;ɟʰ b;ɟʰ t;ɟʰ d;ɟʰ ʈ;ɟʰ ɖ;ɟʰ c;ɟʰ k;ɟʰ ɡ;ɟʰ pʰ;ɟʰ bʰ;ɟʰ tʰ;ɟʰ dʰ;ɟʰ ʈʰ;ɟʰ ɖʰ;ɟʰ cʰ;ɟʰ kʰ;ɟʰ ɡʰ;kʰ p;kʰ b;kʰ t;kʰ d;kʰ ʈ;kʰ ɖ;kʰ c;kʰ ɟ;kʰ ɡ;kʰ pʰ;kʰ bʰ;kʰ tʰ;kʰ dʰ;kʰ ʈʰ;kʰ ɖʰ;kʰ cʰ;kʰ ɟʰ;kʰ ɡʰ;ɡʰ p;ɡʰ b;ɡʰ t;ɡʰ d;ɡʰ ʈ;ɡʰ ɖ;ɡʰ c;ɡʰ ɟ;ɡʰ k;ɡʰ pʰ;ɡʰ bʰ;ɡʰ tʰ;ɡʰ dʰ;ɡʰ ʈʰ;ɡʰ ɖʰ;ɡʰ cʰ;ɡʰ ɟʰ;ɡʰ kʰ} > {b b;t t;d d;ʈ ʈ;ɖ ɖ;c c;ɟ ɟ;k k;ɡ ɡ;b bʰ;t tʰ;d dʰ;ʈ ʈʰ;ɖ ɖʰ;c cʰ;ɟ ɟʰ;k kʰ;ɡ ɡʰ;p p;t t;d d;ʈ ʈ;ɖ ɖ;c c;ɟ ɟ;k k;ɡ ɡ;p pʰ;t tʰ;d dʰ;ʈ ʈʰ;ɖ ɖʰ;c cʰ;ɟ ɟʰ;k kʰ;ɡ ɡʰ;p p;b b;d d;ʈ ʈ;ɖ ɖ;c c;ɟ ɟ;k k;ɡ ɡ;p pʰ;b bʰ;d dʰ;ʈ ʈʰ;ɖ ɖʰ;c cʰ;ɟ ɟʰ;k kʰ;ɡ ɡʰ;p p;b b;t t;ʈ ʈ;ɖ ɖ;c c;ɟ ɟ;k k;ɡ ɡ;p pʰ;b bʰ;t tʰ;ʈ ʈʰ;ɖ ɖʰ;c cʰ;ɟ ɟʰ;k kʰ;ɡ ɡʰ;p p;b b;t t;d d;ɖ ɖ;c c;ɟ ɟ;k k;ɡ ɡ;p pʰ;b bʰ;t tʰ;d dʰ;ɖ ɖʰ;c cʰ;ɟ ɟʰ;k kʰ;ɡ ɡʰ;p p;b b;t t;d d;ʈ ʈ;c c;ɟ ɟ;k k;ɡ ɡ;p pʰ;b bʰ;t tʰ;d dʰ;ʈ ʈʰ;c cʰ;ɟ ɟʰ;k kʰ;ɡ ɡʰ;p p;b b;t t;d d;ʈ ʈ;ɖ ɖ;ɟ ɟ;k k;ɡ ɡ;p pʰ;b bʰ;t tʰ;d dʰ;ʈ ʈʰ;ɖ ɖʰ;ɟ ɟʰ;k kʰ;ɡ ɡʰ;p p;b b;t t;d d;ʈ ʈ;ɖ ɖ;c c;k k;ɡ ɡ;p pʰ;b bʰ;t tʰ;d dʰ;ʈ ʈʰ;ɖ ɖʰ;c cʰ;k kʰ;ɡ ɡʰ;p p;b b;t t;d d;ʈ ʈ;ɖ ɖ;c c;ɟ ɟ;ɡ ɡ;p pʰ;b bʰ;t tʰ;d dʰ;ʈ ʈʰ;ɖ ɖʰ;c cʰ;ɟ ɟʰ;ɡ ɡʰ;p p;b b;t t;d d;ʈ ʈ;ɖ ɖ;c c;ɟ ɟ;k k;p pʰ;b bʰ;t tʰ;d dʰ;ʈ ʈʰ;ɖ ɖʰ;c cʰ;ɟ ɟʰ;k kʰ;b b;t t;d d;ʈ ʈ;ɖ ɖ;c c;ɟ ɟ;k k;ɡ ɡ;b bʰ;t tʰ;d dʰ;ʈ ʈʰ;ɖ ɖʰ;c cʰ;ɟ ɟʰ;k kʰ;ɡ ɡʰ;p p;t t;d d;ʈ ʈ;ɖ ɖ;c c;ɟ ɟ;k k;ɡ ɡ;p pʰ;t tʰ;d dʰ;ʈ ʈʰ;ɖ ɖʰ;c cʰ;ɟ ɟʰ;k kʰ;ɡ ɡʰ;p p;b b;d d;ʈ ʈ;ɖ ɖ;c c;ɟ ɟ;k k;ɡ ɡ;p pʰ;b bʰ;d dʰ;ʈ ʈʰ;ɖ ɖʰ;c cʰ;ɟ ɟʰ;k kʰ;ɡ ɡʰ;p p;b b;t t;ʈ ʈ;ɖ ɖ;c c;ɟ ɟ;k k;ɡ ɡ;p pʰ;b bʰ;t tʰ;ʈ ʈʰ;ɖ ɖʰ;c cʰ;ɟ ɟʰ;k kʰ;ɡ ɡʰ;p p;b b;t t;d d;ɖ ɖ;c c;ɟ ɟ;k k;ɡ ɡ;p pʰ;b bʰ;t tʰ;d dʰ;ɖ ɖʰ;c cʰ;ɟ ɟʰ;k kʰ;ɡ ɡʰ;p p;b b;t t;d d;ʈ ʈ;c c;ɟ ɟ;k k;ɡ ɡ;p pʰ;b bʰ;t tʰ;d dʰ;ʈ ʈʰ;c cʰ;ɟ ɟʰ;k kʰ;ɡ ɡʰ;p p;b b;t t;d d;ʈ ʈ;ɖ ɖ;ɟ ɟ;k k;ɡ ɡ;p pʰ;b bʰ;t tʰ;d dʰ;ʈ ʈʰ;ɖ ɖʰ;ɟ ɟʰ;k kʰ;ɡ ɡʰ;p p;b b;t t;d d;ʈ ʈ;ɖ ɖ;c c;k k;ɡ ɡ;p pʰ;b bʰ;t tʰ;d dʰ;ʈ ʈʰ;ɖ ɖʰ;c cʰ;k kʰ;ɡ ɡʰ;p p;b b;t t;d d;ʈ ʈ;ɖ ɖ;c c;ɟ ɟ;ɡ ɡ;p pʰ;b bʰ;t tʰ;d dʰ;ʈ ʈʰ;ɖ ɖʰ;c cʰ;ɟ ɟʰ;ɡ ɡʰ;p p;b b;t t;d d;ʈ ʈ;ɖ ɖ;c c;ɟ ɟ;k k;p pʰ;b bʰ;t tʰ;d dʰ;ʈ ʈʰ;ɖ ɖʰ;c cʰ;ɟ ɟʰ;k kʰ}
+
+$ O2.2.1c6 Occlusive + nasal: the occlusive dominates; two nasals: the first assimilates to the second
+$ $$PG: 454
+$ aggiṃ (agnim, 2.2.1), ninna- (nimna-).
+{p m;p n;p ɳ;p ɲ;b m;b n;b ɳ;b ɲ;t m;t n;t ɳ;t ɲ;d m;d n;d ɳ;d ɲ;ʈ m;ʈ n;ʈ ɳ;ʈ ɲ;ɖ m;ɖ n;ɖ ɳ;ɖ ɲ;c m;c n;c ɳ;c ɲ;ɟ m;ɟ n;ɟ ɳ;ɟ ɲ;k m;k n;k ɳ;k ɲ;ɡ m;ɡ n;ɡ ɳ;ɡ ɲ;pʰ m;pʰ n;pʰ ɳ;pʰ ɲ;bʰ m;bʰ n;bʰ ɳ;bʰ ɲ;tʰ m;tʰ n;tʰ ɳ;tʰ ɲ;dʰ m;dʰ n;dʰ ɳ;dʰ ɲ;ʈʰ m;ʈʰ n;ʈʰ ɳ;ʈʰ ɲ;ɖʰ m;ɖʰ n;ɖʰ ɳ;ɖʰ ɲ;cʰ m;cʰ n;cʰ ɳ;cʰ ɲ;ɟʰ m;ɟʰ n;ɟʰ ɳ;ɟʰ ɲ;kʰ m;kʰ n;kʰ ɳ;kʰ ɲ;ɡʰ m;ɡʰ n;ɡʰ ɳ;ɡʰ ɲ;m n;m ɳ;m ɲ;n m;n ɳ;n ɲ;ɳ m;ɳ n;ɳ ɲ;ɲ m;ɲ n;ɲ ɳ} > {p p;p p;p p;p p;b b;b b;b b;b b;t t;t t;t t;t t;d d;d d;d d;d d;ʈ ʈ;ʈ ʈ;ʈ ʈ;ʈ ʈ;ɖ ɖ;ɖ ɖ;ɖ ɖ;ɖ ɖ;c c;c c;c c;c c;ɟ ɟ;ɟ ɟ;ɟ ɟ;ɟ ɟ;k k;k k;k k;k k;ɡ ɡ;ɡ ɡ;ɡ ɡ;ɡ ɡ;p pʰ;p pʰ;p pʰ;p pʰ;b bʰ;b bʰ;b bʰ;b bʰ;t tʰ;t tʰ;t tʰ;t tʰ;d dʰ;d dʰ;d dʰ;d dʰ;ʈ ʈʰ;ʈ ʈʰ;ʈ ʈʰ;ʈ ʈʰ;ɖ ɖʰ;ɖ ɖʰ;ɖ ɖʰ;ɖ ɖʰ;c cʰ;c cʰ;c cʰ;c cʰ;ɟ ɟʰ;ɟ ɟʰ;ɟ ɟʰ;ɟ ɟʰ;k kʰ;k kʰ;k kʰ;k kʰ;ɡ ɡʰ;ɡ ɡʰ;ɡ ɡʰ;ɡ ɡʰ;n n;ɳ ɳ;ɲ ɲ;m m;ɳ ɳ;ɲ ɲ;m m;n n;ɲ ɲ;m m;n n;ɳ ɳ}
+
+$ O2.2.1e Initial clusters: "the same rules apply, but only the second consonant of a cluster is retained":
+$ thana- (stana-)  $$PG: 455
+[-syl] > ∅ / # __ [-syl]
+
+$ O2.1.2d Law of mora: long vowels shortened before two or more consonants  $$PG: 450
+$ "Long vowels, however, are generally shortened before two or more consonants (by the law of mora)":
+$ maṃsa- (māṃsa-), tikkha- (tīkṣṇa-), puvva- (pūrva-).
+[+syl,+long] > [-long] / __ [-syl] [-syl]
+
+$ O2.2.1f Loss of final consonants; -m, -n > -ṃ  $$PG: 453
+$ "Apart from -n and -m, which developed into -ṃ, MIA words lost all final consonants": kohā (krodhāt), aggiṃ
+$ (agnim), kuvvaṃ (kurvan).
+[-syl,-nas] > ∅ / __ #
+{m;n} > {ŋ;ŋ} / __ #
+
+$ O2.2.1g Merger of the sibilants (western: s)  $$PG: 454
+$ "The three sibilants (ś, ṣ, s) were conflated into just one, either ś or s, the first being a feature of the
+$ eastern languages and the second of western languages" (E1).
+{ɕ;ʂ} > {s;s}
+
+$ O2.2.1h Initial y- > j-  $$PG: 453
+$ "initial single consonants − except y- and ś-/ṣ- (which, in part, developed into j-/0̸- and ś-/s-) − remain
+$ unaltered" (jovvaṇa- < yauvana-).
+j > ɟ / # __
+
+~Old Middle Indo-Aryan
+
+$ ===================================================================================================
+$ YOUNGER PRAKRIT (Jaina Māhārāṣṭrī)
+$ ===================================================================================================
+
+$ O2.2.1i Voicing of intervocalic voiceless stops  $$PG: 453
+$ "in the linguistically more advanced Prakrits ... unaspirated and aspirated single intervocalic tenues were
+$ voiced: AMg. loga- (loka-), āghāi (ākhyāti)". Retroflex ṭ is included; the resulting ḍ, ḍh are not dropped
+$ (only "ḍh, ṇ, m, h ... remain unaltered" is said of the result).
+{k;t;p;c;ʈ;kʰ;tʰ;pʰ;cʰ;ʈʰ} > {ɡ;d;b;ɟ;ɖ;ɡʰ;dʰ;bʰ;ɟʰ;ɖʰ} / [+syl] __ [+syl]
+
+$ O2.2.1j Labials > v  $$PG: 453
+$ "The labials p and b develop into v: JM. niva- (nṛpa-), savala- (śabala-)". ORDER: before O2.2.1k.
+b > w / [+syl] __ [+syl]
+
+$ O2.2.1k Loss of unaspirated voiced stops; aspirated ones > h  $$PG: 453
+$ "Still later on unaspirated mediae, whether old or new, were dropped (for -b- see below): JM. pāya-
+$ (pāda-), loya- (loka-). And aspirated mediae, old and new ones, were reduced to -h-: JM. meha- (megha-),
+$ muha- (mukha-)". ḍ and ḍh are excluded.
+{ɡ;d;ɟ} > {∅;∅;∅} / [+syl] __ [+syl]
+{ɡʰ;dʰ;bʰ;ɟʰ} > {ɦ;ɦ;ɦ;ɦ} / [+syl] __ [+syl]
+
+$ O2.2.1l v elided before u (TENTATIVE: "may be elided")  $$PG: 453
+$ "When a v of this kind stands before u it may be elided: JM. niuṇa- (nipuṇa-)".
+w > ∅ / [+syl] __ u
+
+$ O2.2.1m Intervocalic n > ṇ  $$PG: 454
+$ "Characteristic of most Prakrit languages is the change of each intervocalic -n- into -ṇ-: vaṇa- (vana-)".
+n > ɳ / [+syl] __ [+syl]
+
+$ O2.2.1n ya-śruti (TENTATIVE: "in part")  $$PG: 454
+$ "The hiatus which resulted from the dropping of intervocalic unaspirated consonants was, in part, closed by y
+$ ... Pkt. gīya- (gīta-)". Encoded before a and ā, as in all his examples (gīya-, pāya-, loya-).
+∅ > j / [+syl] __ [+syl,+lo]
+
+~Prakrit
+
+$ ===================================================================================================
+$ APABHRAṂŚA
+$ ===================================================================================================
+
+$ O2.1.3 Shortening of long final vowels of polysyllables  $$PG: 452
+$ "every long final vowel of polysyllabic words undergoes shortening unless the old (Pkt.) length is protected
+$ by a following enclitic". (Later extended to monosyllables: not encoded.)
+[+syl,+long] > [-long] / [+syl] ([-syl])* __ #
+
+$ O2.2.2a Intervocalic -m- > ṽ  $$PG: 456
+$ "Apabhraṃśa has the same inventory of sounds as Prakrit, albeit enhanced by ṽ. This goes back to intervocalic
+$ -m-: kuṽara- (kumāra-), gāṽa- (grāma-)".
+m > w̃ / [+syl] __ [+syl]
+
+$ O2.2.2b Contraction of -āyā- > -ā-  $$PG: 456
+$ "Peculiar to Apabhraṃśa is the contraction of -ăyă- to -ā-: piyāra- < piyayara-, khāi < *khāyai".
+[+syl,+lo] j [+syl,+lo] > [+long] ∅ ∅
